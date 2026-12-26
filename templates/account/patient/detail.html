@@ -1,0 +1,7 @@
+<h2>Patient - {{ patient.first_name }} {{ patient.last_name }}</h2>
+<p><strong>Username:</strong> {{ patient.username }}</p>
+<p><strong>Email:</strong> {{ patient.email }}</p>
+<p><strong>CIN:</strong> {{ patient.cin }}</p>
+<p><strong>Phone:</strong> {{ patient.phone }}</p>
+<p><strong>Date of birth:</strong> {{ patient.date_of_birth }}</p>
+<a href="{% url 'patient_list' %}">Back to list</a>

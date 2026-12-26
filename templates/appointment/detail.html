@@ -1,0 +1,9 @@
+<h2>Appointment - {{ appointment }}</h2>
+<p><strong>Doctor:</strong> {{ appointment.doctor }}</p>
+<p><strong>Patient:</strong> {{ appointment.patient }}</p>
+<p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+<p><strong>Duration (min):</strong> {{ appointment.duration_minutes }}</p>
+<p><strong>Reason:</strong> {{ appointment.reason }}</p>
+<p><strong>Status:</strong> {{ appointment.get_status_display }}</p>
+<p><strong>Prescription:</strong> {{ appointment.prescription }}</p>
+<a href="{% url 'appointment_list' %}">Back to list</a>

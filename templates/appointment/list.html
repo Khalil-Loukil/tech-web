@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointments</title>
+</head>
+<body>
+    <h1>Appointments List</h1>
+    <a href="{% url 'appointment_create' %}">Add appointment</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.id }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.patient }}</td>
+            <td>{{ appointment.appointment_date }}</td>
+            <td>{{ appointment.get_status_display }}</td>
+            <td>
+                <a href="{% url 'appointment_detail' appointment.id %}">Detail</a>
+                <a href="{% url 'appointment_update' appointment.id %}">Update</a>
+                <a href="{% url 'appointment_delete' appointment.id %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">No appointments.</td></tr>
+    {% endfor %}
+    </table>
+</body>
+</html>

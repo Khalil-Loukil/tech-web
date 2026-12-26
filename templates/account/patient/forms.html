@@ -1,0 +1,7 @@
+<h2>{% if object %}Update{% else %}Add{% endif %} Patient</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Save">
+    <a href="{% url 'patient_list' %}">Cancel</a>
+</form>

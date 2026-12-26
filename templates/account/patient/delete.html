@@ -1,0 +1,7 @@
+<h2>Delete Patient</h2>
+<form method="POST">
+    {% csrf_token %}
+    <p>Are you sure you want to delete "{{ object }}"?</p>
+    <input type="submit" value="Confirm">
+    <a href="{% url 'patient_list' %}">Cancel</a>
+</form>

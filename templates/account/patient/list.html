@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+</head>
+<body>
+    <h1>Patients List</h1>
+    <a href="{% url 'patient_create' %}">Add patient</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>CIN</th>
+            <th>Phone</th>
+            <th>Date of birth</th>
+            <th>Actions</th>
+        </tr>
+    {% for patient in patients %}
+        <tr>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.username }}</td>
+            <td>{{ patient.cin }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.date_of_birth }}</td>
+            <td>
+                <a href="{% url 'patient_detail' patient.id %}">Detail</a>
+                <a href="{% url 'patient_update' patient.id %}">Update</a>
+                <a href="{% url 'patient_delete' patient.id %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">No patients.</td></tr>
+    {% endfor %}
+    </table>
+</body>
+</html>

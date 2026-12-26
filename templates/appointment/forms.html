@@ -1,0 +1,7 @@
+<h2>{% if object %}Update{% else %}Add{% endif %} Appointment</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Save">
+    <a href="{% url 'appointment_list' %}">Cancel</a>
+</form>

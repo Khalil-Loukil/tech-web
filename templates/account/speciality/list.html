@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Specialities</title>
+</head>
+<body>
+    <h1>Specialities List</h1>
+    <a href="{% url 'speciality_create' %}">Add speciality</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    {% for speciality in specialities %}
+        <tr>
+            <td>{{ speciality.id }}</td>
+            <td>{{ speciality.name }}</td>
+            <td>
+                <a href="{% url 'speciality_detail' speciality.id %}">Detail</a>
+                <a href="{% url 'speciality_update' speciality.id %}">Update</a>
+                <a href="{% url 'speciality_delete' speciality.id %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">No specialities.</td></tr>
+    {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctors</title>
+</head>
+<body>
+    <h1>Doctors List</h1>
+    <a href="{% url 'doctor_create' %}">Add doctor</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Licence number</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.id }}</td>
+            <td>{{ doctor.username }}</td>
+            <td>{{ doctor.license_number }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>
+                <a href="{% url 'doctor_detail' doctor.id %}">Detail</a>
+                <a href="{% url 'doctor_update' doctor.id %}">Update</a>
+                <a href="{% url 'doctor_delete' doctor.id %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">No doctors.</td></tr>
+    {% endfor %}
+    </table>
+</body>
+</html>
